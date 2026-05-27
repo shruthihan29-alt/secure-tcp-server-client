@@ -1,0 +1,22 @@
+# IE2102 – Network Programming Assignment
+# Registration No : IT24103965
+# Makefile_3965
+
+CC      = gcc
+CFLAGS  = -Wall -Wextra -std=c99 -pedantic -D_POSIX_C_SOURCE=200809L
+TARGET  = server_3965
+SRC     = server_3965.c
+
+.PHONY: all clean run
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+	@echo "Build successful: $(TARGET)"
+
+clean:
+	rm -f $(TARGET)
+
+run: all
+	./$(TARGET)
